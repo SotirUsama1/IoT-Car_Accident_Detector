@@ -1,0 +1,64 @@
+{
+  "type": "SIMPLE",
+  "name": "Dynamic G",
+  "debugSettings": {
+    "failuresEnabled": true,
+    "allEnabled": false,
+    "allEnabledUntil": 1795741057126
+  },
+  "configurationVersion": 0,
+  "configuration": {
+    "type": "SIMPLE",
+    "output": {
+      "type": "TIME_SERIES",
+      "name": "dyn_g",
+      "decimalsByDefault": 2,
+      "strategy": {
+        "type": "IMMEDIATE",
+        "ttl": 0,
+        "saveTimeSeries": true,
+        "saveLatest": true,
+        "sendWsUpdate": true,
+        "processCfs": true
+      }
+    },
+    "arguments": {
+      "ax": {
+        "refEntityId": {
+          "entityType": "DEVICE",
+          "id": "cbfc54a0-e9b5-11f1-bad3-1d251350e257"
+        },
+        "refEntityKey": {
+          "key": "ax",
+          "type": "TS_LATEST"
+        },
+        "defaultValue": ""
+      },
+      "ay": {
+        "refEntityId": {
+          "entityType": "DEVICE",
+          "id": "cbfc54a0-e9b5-11f1-bad3-1d251350e257"
+        },
+        "refEntityKey": {
+          "key": "ay",
+          "type": "TS_LATEST"
+        },
+        "defaultValue": ""
+      },
+      "az": {
+        "refEntityId": {
+          "entityType": "DEVICE",
+          "id": "cbfc54a0-e9b5-11f1-bad3-1d251350e257"
+        },
+        "refEntityKey": {
+          "key": "az",
+          "type": "TS_LATEST"
+        },
+        "defaultValue": ""
+      }
+    },
+    "expression": "sqrt(ax*ax + ay*ay + az*az) - 1",
+    "useLatestTs": true
+  },
+  "additionalInfo": null
+}
